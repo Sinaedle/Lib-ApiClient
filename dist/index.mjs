@@ -1,5 +1,5 @@
 import e from "axios";
-//#region src/utils/resolveLogger.ts
+// src/utils/resolveLogger.ts
 var t = (e) => e ? typeof e == "function" ? e : (e, t) => {
 	t ? console.log(e, t) : console.log(e);
 } : () => {}, n = (e, t) => {
@@ -18,8 +18,7 @@ var t = (e) => e ? typeof e == "function" ? e : (e, t) => {
 		return n && (e.headers.Authorization = `Bearer ${n}`), e;
 	});
 }, a = "ERR_CANCELED", o = (t) => e.isCancel(t) ? !0 : typeof t == "object" && !!t && t.code === "ERR_CANCELED";
-//#endregion
-//#region src/utils/serverErrorFields.ts
+// src/utils/serverErrorFields.ts
 function s(e) {
 	if (!e || typeof e != "object") return;
 	let t = e;
@@ -46,8 +45,7 @@ function l(e, t) {
 function u(e, t) {
 	return t?.extractErrorMessage?.(e) ?? s(e);
 }
-//#endregion
-//#region src/utils/normalizeError.ts
+// src/utils/normalizeError.ts
 function d(e) {
 	return e || "";
 }
@@ -159,7 +157,9 @@ var g = (t, n) => {
 	});
 	e.interceptors.response.use(null, async (l) => {
 		let u = l.config;
-		if (o(l) || !c(l, g(l, t.errorFields)) || u?._alreadyRetried || !u) return Promise.reject(l);
+		if (o(l)) return Promise.reject(l);
+		let d = g(l, t.errorFields);
+		if (!c(l, d) || u?._alreadyRetried || !u) return Promise.reject(l);
 		if (i) return new Promise((t, n) => {
 			a.push({
 				resolve: (n) => {
@@ -228,5 +228,4 @@ var g = (t, n) => {
 		...t.defaultHeaders
 	}
 });
-//#endregion
 export { a as CANCELED_ERROR_CODE, S as createApiClient, c as extractServerCode, s as extractServerMessage, o as isCanceledError, _ as isHttpError, g as normalizeError };
